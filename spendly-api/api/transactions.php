@@ -19,8 +19,9 @@ if ($method === 'GET') {
         $params[':type'] = $type;
     }
     if ($search !== '') {
-        $sql .= " AND (t.title LIKE :search OR t.note LIKE :search)";
-        $params[':search'] = "%$search%";
+        $sql .= " AND (t.title LIKE :search_title OR t.note LIKE :search_note)";
+        $params[':search_title'] = "%$search%";
+        $params[':search_note'] = "%$search%";
     }
 
     $sql .= " ORDER BY t.transaction_date DESC, t.id DESC";

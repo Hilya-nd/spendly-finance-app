@@ -51,13 +51,15 @@ class ApiService {
 
   static Map<String, dynamic> _handleResponse(http.Response response) {
     final raw = response.body.trim();
-    if (!raw.startsWith('{')) {
+    final jsonStart = raw.indexOf('{');
+    if (jsonStart == -1) {
       throw Exception(
         'Server error (HTTP ${response.statusCode}). Cek file PHP di Laragon.',
       );
     }
 
-    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    final decoded =
+        jsonDecode(raw.substring(jsonStart)) as Map<String, dynamic>;
     if (response.statusCode >= 200 && response.statusCode < 300) {
       return decoded;
     }
